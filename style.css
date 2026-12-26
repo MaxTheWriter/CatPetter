@@ -1,0 +1,273 @@
+body {
+    /* 1. The Font */
+    font-family: 'Luckiest Guy', cursive;
+    
+    /* 2. The Background */
+    background-color: #93C572; /* Pistachio green fallback */
+    background-image: url('https://media.discordapp.net/attachments/1494992672656461975/1495024861700165754/actual_grass_bg.png?ex=69e4bde7&is=69e36c67&hm=8f3b527859dabd3d2d14cf8d510cf58c37b6c351b5f1752d654c49343a45555b&=&format=webp&quality=lossless&width=1086&height=611');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    /* 3. The Layout */
+    text-align: center;
+    height: 100vh; 
+    margin: 0;
+    min-width: 1000px; /* Keeps your panels from squishing the cat */
+    
+    /* 4. Smoothness */
+    overflow-x: hidden; /* Prevents awkward side-scrolling */
+}
+
+/* Also add this to make your text extra readable! */
+h1, h2, #heart-count, #hps-count {
+    letter-spacing: 1.5px;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+}
+
+#cat-button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+#cat-button:active {
+    transform: scale(0.98); /* Makes the cat "shrink" when clicked */
+}
+
+#cat-img {
+    position: relative; /* Allows for fine-tuning the position */
+    margin-top: -50px;  /* Negative margin pulls the image UP */
+    cursor: pointer;
+    transition: transform 0.1s;
+    user-select: none; /* Prevents the user from accidentally highlighting the image */
+}
+
+#cat-img:active {
+    transform: scale(0.9); /* Makes the cat "shrink" slightly when clicked */
+}
+
+.shop button {
+    padding: 10px;
+    background-color: #74C365;
+    border: 2px solid #303234;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#stats-panel {
+    background-image: url('');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 50px; /* Your custom nudge to the right */
+    
+    position: absolute !important;
+    left: 20px !important;
+    top: -30px !important;
+    width: 350px;
+    height: 200px;
+}
+
+#stats-panel p {
+    /* ... keep your other background and border styles ... */
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 25px;
+    margin: 5px 0;
+    color: #555; /* Change this if your image background is dark! */
+    display: flex;
+    align-items: center;
+    padding-left: 50px;
+    gap: 8px;
+}
+
+/* 1. The Parent: Must be relative and full width */
+#game-container {
+    position: relative;
+    width: 100vw;       /* Changed to 100vw to ensure it spans the whole viewport */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 500px;
+    margin-top: 50px;
+    left: 0;            /* Ensures it starts at the very left edge */
+}
+
+/* This is the style for the heart that pops up */
+.floating-heart {
+    position: absolute;
+    pointer-events: none; /* Makes sure you don't accidentally click the heart itself */
+    font-size: 24px;
+    animation: floatUp 1s ease-out forwards;
+    z-index: 1000;
+}
+
+/* This defines the actual movement */
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px); /* Moves up 100 pixels */
+        opacity: 0;                   /* Becomes invisible */
+    }
+}
+
+#shop-panel {
+    position: absolute;
+    right: 40px;
+    top: 20px;
+    
+    /* 1. Add your new image here */
+    background-image: url('');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    /* 2. Match the size of your stats panel (or adjust as needed) */
+    width: 350px; 
+    height: 300px;
+    
+    /* 3. Positioning the content inside the image */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; /* Centers the button and text inside the image */
+    
+    z-index: 10;
+}
+
+#shop-panel h3 {
+    margin-top: -50px;
+    font-size: 25px;
+    color: #555;
+    /* Adjust this margin to move the text up or down to fit the image */
+    margin-bottom: 8px; 
+}
+
+#buy-auto-petter {
+    /* ... keep your other background and border styles ... */
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 20px; /* Barriecito looks better when it's a bit larger! */
+    width: fit-content;
+    padding: 10px;
+    background-color: #568203;
+    border: 2px solid #4B5320;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+#buy-auto-petter:hover {
+    /* ... keep your other background and border styles ... */
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 20px; /* Barriecito looks better when it's a bit larger! */
+    background-color: #74C365; /* Darkens slightly when you hover over it */
+}
+
+/* 4. The Cat */
+#cat-container {
+    /* No positioning needed, the parent's flex centers this automatically */
+    z-index: 5;
+    position: relative;
+    display: inline-block;
+}
+
+#buy-catnip {
+/* ... keep your other background and border styles ... */
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 20px; /* Barriecito looks better when it's a bit larger! */
+    width: fit-content; 
+    padding: 10px 20px; 
+    background-color: #568203; /* Purple for Catnip! */
+    border: 2px solid #4B5320; 
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: all 0.2s;
+}
+
+#buy-catnip:hover {
+    background-color: #A020F0;
+    transform: scale(1.05);
+}
+
+#buy-fish {
+    /* ... keep your other background and border styles ... */
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 20px; /* Barriecito looks better when it's a bit larger! */
+    width: fit-content; 
+    padding: 10px 20px; 
+    background-color: #568203; /* Blue for the fish! */
+    border: 3px solid #4B5320; 
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    margin-top: 10px; /* Gives space between buttons */
+    transition: all 0.2s;
+}
+
+#buy-fish:hover {
+    background-color: #2980b9;
+    transform: scale(1.05);
+}
+
+#buy-fish:active {
+    transform: scale(0.95);
+}
+
+#fed-fish-display {
+    position: absolute;
+    width: 150px; 
+    height: auto;
+    bottom: -20px; 
+    right: -150px; 
+    animation: grow 0.5s ease-out; 
+    z-index: 100; 
+    pointer-events: none;
+    display: none; /* Ensure this is here so JS can toggle it */
+}
+
+#flower-garden {
+    position: fixed; /* Fixes it to the whole screen */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none; /* VERY IMPORTANT: so you can still click the cat! */
+    z-index: 1; /* Keeps flowers behind the cat and UI buttons */
+}
+
+.flower-item {
+    position: absolute; /* Allows us to use top/left coordinates */
+    width: 45px;
+    height: auto;
+    animation: grow 0.5s ease-out;
+}
+
+#buy-flower {
+    /* ... keep your other background and border styles ... */
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 20px; /* Barriecito looks better when it's a bit larger! */
+    width: fit-content; 
+    padding: 10px 20px; 
+    background-color: #568203; /* Blue for the fish! */
+    border: 3px solid #4B5320; 
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    margin-top: 10px; /* Gives space between buttons */
+    transition: all 0.2s;
+}
