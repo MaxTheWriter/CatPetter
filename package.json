@@ -1,0 +1,15 @@
+{
+  "name": "cat-clicker-app",
+  "version": "1.0.0",
+  "description": "My Awesome Cat Game",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "latest"
+  }
+}
