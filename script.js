@@ -1,5 +1,5 @@
 // --- Game state ---
-let hearts = 0;
+let hearts = 50000;
 let hps = 0;
 let heartMultiplier = 1;   // raised by flowers
 let catnipBoost = 1;       // 10 while catnip is active
