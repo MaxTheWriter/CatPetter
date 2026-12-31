@@ -90,8 +90,8 @@ function updateUI() {
     heartDisplay.textContent = format(hearts);
     hpsDisplay.textContent = format(hps);
 
-    flowerBtn.textContent = `Flower (5k) [${flowersOwned}]`;
-    fishBtn.textContent = `Fish (10k) [${fishOwned}]`;
+    $('flower-count').textContent = `x${flowersOwned}`;
+    $('fish-count').textContent = `x${fishOwned}`;
 
     // Grey out anything that can't be bought right now
     petterBtn.disabled = hearts < COSTS.petter;
@@ -290,3 +290,13 @@ function makeDraggable(el, { once = false, onPlaced } = {}) {
 }
 
 makeDraggable(catBtn);
+
+// --- Shop menu ---
+const shopBtn = $('shop-btn');
+const shopPanel = $('shop-panel');
+
+shopBtn.addEventListener('click', () => {
+    shopPanel.hidden = !shopPanel.hidden;
+    shopBtn.setAttribute('aria-expanded', String(!shopPanel.hidden));
+    shopBtn.setAttribute('aria-label', shopPanel.hidden ? 'Open shop' : 'Close shop');
+});
