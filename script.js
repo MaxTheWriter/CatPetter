@@ -1,6 +1,6 @@
 // --- 1. Variables ---
-let hearts = 10000;
-let hps = 1000;
+let hearts = 0;
+let hps = 0;
 
 let heartMultiplier = 1; 
 let fishOwned = 0;
