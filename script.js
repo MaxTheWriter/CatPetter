@@ -53,13 +53,12 @@ catBtn.addEventListener('click', (event) => {
 });
 
 muteBtn.addEventListener('click', () => {
-    if (music.muted) {
-        music.muted = false;
-        muteBtn.innerText = "🔊 Music On";
-    } else {
-        music.muted = true;
-        muteBtn.innerText = "🔇 Music Off";
-    }
+    music.muted = !music.muted;
+    muteBtn.innerText = music.muted ? '🔇' : '🔊';
+
+    const label = music.muted ? 'Unmute music' : 'Mute music';
+    muteBtn.setAttribute('aria-label', label);
+    muteBtn.title = label;
 });
 
 // --- 4. Upgrades ---
