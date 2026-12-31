@@ -33,6 +33,52 @@ const preloaded = catImages.map((src) => {
     return img;
 });
 
+// --- Music player ---
+// Add songs here. "cover" is an image file in the repo.
+const tracks = [
+    { file: 'Afloat Again (w Ambulo).mp3', cover: 'cover1.png' },
+    { file: 'Purrple Cat - Far From Home.mp3', cover: 'cover2.png' }
+];
+let trackIndex = 0;
+let musicStarted = false;
+const playBtn = $('play-btn');
+const coverArt = $('cover-art');
+
+// Show the heart if a cover image is missing
+coverArt.addEventListener('error', () => { coverArt.src = 'heart.png'; });
+
+function loadTrack(index) {
+    // Wraps around at both ends of the list
+    trackIndex = (index + tracks.length) % tracks.length;
+    const track = tracks[trackIndex];
+    music.src = encodeURIComponent(track.file);
+    coverArt.src = track.cover;
+    $('track-name').textContent = track.file;
+}
+
+function playMusic() {
+    music.play().catch(console.error);
+}
+
+function setPlayButton(icon, label) {
+    playBtn.textContent = icon;
+    playBtn.title = label;
+    playBtn.setAttribute('aria-label', label);
+}
+
+function changeTrack(step) {
+    loadTrack(trackIndex + step);
+    playMusic();
+}
+
+music.addEventListener('play', () => { musicStarted = true; setPlayButton('⏸️', 'Pause'); });
+music.addEventListener('pause', () => setPlayButton('▶️', 'Play'));
+music.addEventListener('ended', () => changeTrack(1));
+playBtn.addEventListener('click', () => (music.paused ? playMusic() : music.pause()));
+$('prev-btn').addEventListener('click', () => changeTrack(-1));
+$('next-btn').addEventListener('click', () => changeTrack(1));
+loadTrack(0);
+
 // --- Display ---
 const format = (n) => (n >= 1000 ? (n / 1000).toFixed(1) + 'k' : Math.floor(n));
 
@@ -57,7 +103,7 @@ catBtn.addEventListener('click', (event) => {
     hearts += heartMultiplier * catnipBoost;
     updateUI();
 
-    if (music.paused) music.play().catch(console.error);
+    if (!musicStarted) playMusic(); // only auto-starts once, so pause stays paused
 
     const heart = document.createElement('img');
     heart.src = 'heart.png';
