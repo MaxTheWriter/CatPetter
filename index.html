@@ -8,9 +8,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <audio id="bg-music" loop>
-        <source src="music.mp3" type="audio/mpeg">
-    </audio>
+    <audio id="bg-music" preload="metadata"></audio>
 
     <h1><img src="logo.png" alt="Kitty Petter"></h1>
 
@@ -41,6 +39,16 @@
     </main>
 
     <div id="flower-garden"></div>
+
+    <div id="music-player">
+        <img id="cover-art" src="heart.png" alt="">
+        <div>
+            <p id="track-name"></p>
+            <button id="prev-btn" aria-label="Previous track" title="Previous track">⏮️</button>
+            <button id="play-btn" aria-label="Play" title="Play">▶️</button>
+            <button id="next-btn" aria-label="Next track" title="Next track">⏭️</button>
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
