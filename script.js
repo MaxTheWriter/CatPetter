@@ -4,10 +4,10 @@ let hps = 0;
 let heartMultiplier = 1;   // raised by flowers
 let catnipBoost = 1;       // 10 while catnip is active
 let flowersOwned = 0;
+let fishOwned = 0;
 let playTimeSeconds = 0;
 
 const COSTS = { petter: 200, flower: 5000, fish: 10000, catnip: 20000 };
-const FLOWER_LIMIT = 10;
 
 // --- Elements ---
 const $ = (id) => document.getElementById(id);
@@ -90,14 +90,12 @@ function updateUI() {
     heartDisplay.textContent = format(hearts);
     hpsDisplay.textContent = format(hps);
 
-    const gardenFull = flowersOwned >= FLOWER_LIMIT;
-    flowerBtn.textContent = gardenFull
-        ? 'Garden full! [10/10]'
-        : `Flower (5k) [${flowersOwned}/10]`;
+    flowerBtn.textContent = `Flower (5k) [${flowersOwned}]`;
+    fishBtn.textContent = `Fish (10k) [${fishOwned}]`;
 
     // Grey out anything that can't be bought right now
     petterBtn.disabled = hearts < COSTS.petter;
-    flowerBtn.disabled = gardenFull || hearts < COSTS.flower;
+    flowerBtn.disabled = hearts < COSTS.flower;
     fishBtn.disabled = hearts < COSTS.fish;
     catnipBtn.disabled = catnipBoost > 1 || hearts < COSTS.catnip;
 }
@@ -141,7 +139,18 @@ petterBtn.addEventListener('click', () => {
 fishBtn.addEventListener('click', () => {
     hearts -= COSTS.fish;
     hps += 10;
-    $('fed-fish-display').style.display = 'block';
+    fishOwned++;
+
+    // Each new fish sits a bit higher than the last; a new pile starts every 6
+    const spot = fishOwned - 1;
+    const fish = document.createElement('img');
+    fish.src = 'fishyfish.png';
+    fish.alt = 'A fish for the cat';
+    fish.className = 'fish';
+    fish.style.right = `${-40 - Math.floor(spot / 6) * 40}px`;
+    fish.style.bottom = `${-20 + (spot % 6) * 18}px`;
+    $('cat-container').appendChild(fish);
+    makeDraggable(fish);
     updateUI();
 });
 
@@ -281,4 +290,3 @@ function makeDraggable(el, { once = false, onPlaced } = {}) {
 }
 
 makeDraggable(catBtn);
-makeDraggable($('fed-fish-display'));
