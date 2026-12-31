@@ -16,6 +16,7 @@
         <div id="stats-panel">
             <p>Hearts: <span id="heart-count">0</span> <img src="heart.png" alt="" width="24" height="24"></p>
             <p>Hearts per Second: <span id="hps-count">0</span></p>
+            <p id="catnip-timer" hidden>Catnip: <span id="timer-seconds">120</span>s</p>
         </div>
 
         <div id="cat-container">
@@ -24,15 +25,35 @@
             </button>
         </div>
 
-        <div id="shop-panel">
-            <h3>Upgrades</h3>
-            <button id="buy-auto-petter">Auto-Petter (200)</button>
-            <button id="buy-flower">Flower (5k) [0]</button>
-            <button id="buy-fish">Fish (10k) [0]</button>
-            <button id="buy-catnip">Catnip (20k)</button>
-            <p id="catnip-timer" hidden>Catnip active: <span id="timer-seconds">120</span>s</p>
-        </div>
+
     </main>
+
+    <button id="shop-btn" aria-label="Open shop" title="Shop" aria-expanded="false">
+        <img src="shop_button.png" alt="">
+    </button>
+    <div id="shop-panel" hidden>
+        <h3>Upgrades</h3>
+        <div class="shop-item">
+            <img src="heart.png" alt="">
+            <p>Auto-Petter<br><small>200 hearts</small></p>
+            <button id="buy-auto-petter" aria-label="Buy Auto-Petter">Buy</button>
+        </div>
+        <div class="shop-item">
+            <img src="yellow_flower.png" alt="">
+            <p>Flower <span id="flower-count">x0</span><br><small>5k hearts</small></p>
+            <button id="buy-flower" aria-label="Buy Flower">Buy</button>
+        </div>
+        <div class="shop-item">
+            <img src="fishyfish.png" alt="">
+            <p>Fish <span id="fish-count">x0</span><br><small>10k hearts</small></p>
+            <button id="buy-fish" aria-label="Buy Fish">Buy</button>
+        </div>
+        <div class="shop-item">
+            <span class="emoji" aria-hidden="true">🌿</span>
+            <p>Catnip<br><small>20k hearts</small></p>
+            <button id="buy-catnip" aria-label="Buy Catnip">Buy</button>
+        </div>
+    </div>
 
     <div id="flower-garden"></div>
 
