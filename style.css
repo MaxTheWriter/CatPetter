@@ -178,3 +178,13 @@ img { -webkit-user-drag: none; user-select: none; }
 .shop-item .emoji { font-size: 34px; text-align: center; }
 .shop-item p { flex: 1; margin: 0; font-size: 17px; }
 #shop-panel .shop-item button { padding: 8px 12px; font-size: 16px; }
+
+/* Keeps the shop in the right-hand column, level with the stats panel */
+#shop-area { grid-column: 3; justify-self: end; position: relative; z-index: 40; }
+#shop-btn { position: static; display: block; margin-left: auto; }
+#shop-panel { position: absolute; top: 80px; right: 0; max-height: 60vh; }
+@media (max-width: 900px) {
+    #shop-area { grid-column: 1; justify-self: center; }
+    #shop-btn { margin: 0 auto; }
+    #shop-panel { right: auto; left: 50%; transform: translateX(-50%); }
+}
