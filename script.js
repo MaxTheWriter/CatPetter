@@ -60,8 +60,12 @@ function playMusic() {
     music.play().catch(console.error);
 }
 
+// Built-in pause icon (swap for 'pause.png' if you upload your own)
+const PAUSE_ICON = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="4" y="2" width="6" height="20" rx="2"/><rect x="14" y="2" width="6" height="20" rx="2"/></svg>');
+
 function setPlayButton(icon, label) {
-    playBtn.textContent = icon;
+    $('play-icon').src = icon;
     playBtn.title = label;
     playBtn.setAttribute('aria-label', label);
 }
@@ -71,8 +75,8 @@ function changeTrack(step) {
     playMusic();
 }
 
-music.addEventListener('play', () => { musicStarted = true; setPlayButton('⏸️', 'Pause'); });
-music.addEventListener('pause', () => setPlayButton('▶️', 'Play'));
+music.addEventListener('play', () => { musicStarted = true; setPlayButton(PAUSE_ICON, 'Pause'); });
+music.addEventListener('pause', () => setPlayButton('play_skip.png', 'Play'));
 music.addEventListener('ended', () => changeTrack(1));
 playBtn.addEventListener('click', () => (music.paused ? playMusic() : music.pause()));
 $('prev-btn').addEventListener('click', () => changeTrack(-1));
