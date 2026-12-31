@@ -231,3 +231,5 @@ flowerBtn.addEventListener('click', () => {
 });
 
 setInterval(checkCatEvolution, 60000);
+
+console.log("NEW SCRIPT LOADED", { hearts, hps });
