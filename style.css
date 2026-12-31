@@ -58,6 +58,10 @@ h1, h2, #heart-count, #hps-count {
     cursor: pointer;
 }
 
+#mute-btn {
+    font-size: 24px;
+}
+
 #stats-panel {
     background-image: url('');
     background-size: 100% 100%;
