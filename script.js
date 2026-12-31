@@ -57,7 +57,7 @@ catBtn.addEventListener('click', (event) => {
     hearts += heartMultiplier * catnipBoost;
     updateUI();
 
-    if (music.paused) music.play().catch(() => {});
+    if (music.paused) music.play().catch(console.error);
 
     const heart = document.createElement('img');
     heart.src = 'heart.png';
