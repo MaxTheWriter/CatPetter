@@ -161,14 +161,8 @@ setInterval(() => {
 
 // 1. List your 8 images here in order
 const catImages = [
-    'https://media.discordapp.net/attachments/1494992672656461975/1495445214238736434/1.png?ex=69e64563&is=69e4f3e3&hm=3d0a07968c5b7f947ca5580b4535e3cacba5112c019fba92fa8eb9f27db44af0&=&format=webp&quality=lossless&width=715&height=715', // Start
-    'https://media.discordapp.net/attachments/1494992672656461975/1495445242143572129/2.png?ex=69e64569&is=69e4f3e9&hm=9ffcb460c9d631fd1404b41b06fc3e196262c047e01048549583c2bc07cecefc&=&format=webp&quality=lossless&width=715&height=715', // After 1 hour
-    'https://media.discordapp.net/attachments/1494992672656461975/1495445265027432651/3.png?ex=69e6456f&is=69e4f3ef&hm=6a1895e68f1afaec71a59b175dd12aebc638acf3858f09ec675c4cbd5fd0a06a&=&format=webp&quality=lossless&width=350&height=350', // After 2 hours
-    'https://media.discordapp.net/attachments/1494992672656461975/1495445290193260685/4.png?ex=69e64575&is=69e4f3f5&hm=2ae80f8a9a5362c943ca619f3b39a00a16ad57f629c8b15a7c61d0389765804e&=&format=webp&quality=lossless&width=715&height=715',
-    'https://media.discordapp.net/attachments/1494992672656461975/1495445310338502726/5.png?ex=69e6457a&is=69e4f3fa&hm=b90ac482ee9d23b86eb5eb624789c8f89316144aa0c970a60558084df15f1de8&=&format=webp&quality=lossless&width=715&height=715',
-    'https://media.discordapp.net/attachments/1494992672656461975/1495445362071306470/7.png?ex=69e64586&is=69e4f406&hm=5b725c017cafd0d1653a55c76a49eef016c0220c53f5ece4f9426cba47abc00d&=&format=webp&quality=lossless&width=715&height=715',
-    'https://media.discordapp.net/attachments/1494992672656461975/1495445386309931058/8.png?ex=69e6458c&is=69e4f40c&hm=a2add164a9400f029461cd61fc8a1d5fcdfe8d9186ef069ddd9f39ae67a757ce&=&format=webp&quality=lossless&width=715&height=715',
-    'https://media.discordapp.net/attachments/1494992672656461975/1495445336364158987/6.png?ex=69e64580&is=69e4f400&hm=313bb0ebcada00a30e4a207c1e93f2dea43d63e879a310889b7dad4d3f0bdddf&=&format=webp&quality=lossless&width=715&height=715'  // After 7 hours
+    'position_1.png', 'position_2.png', 'position_3.png', 'position_4.png',
+    'position_5.png', 'position_6.png', 'position_7.png', 'position_8.png'
 ];
 
 let playTimeSeconds = 0; 
@@ -198,7 +192,7 @@ flowerBtn.addEventListener('click', () => {
         const flowerImg = document.createElement('img');
         
         // 2. Set your image source (replace with your actual link)
-        flowerImg.src = 'https://media.discordapp.net/attachments/1494992672656461975/1495506095332917338/yellow_flower.png?ex=69e67e16&is=69e52c96&hm=6fdc5b35e9f09d887ba545a5956635b25242e22793470f4827ae1ae62cb4e94a&=&format=webp&quality=lossless&width=715&height=715'; 
+        flowerImg.src = 'yellow_flower.png';
         flowerImg.classList.add('flower-item');
 
         // 3. GENERATE RANDOM POSITION
