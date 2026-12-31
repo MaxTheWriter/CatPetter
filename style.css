@@ -73,7 +73,7 @@ h1 img { max-width: min(500px, 90%); max-height: 180px; }
     object-fit: contain;
 }
 
-#cat-container { position: relative; z-index: 5; }
+#cat-container { position: relative; }
 #cat-button { background: none; border: none; padding: 0; cursor: pointer; }
 #cat-img {
     display: block;
@@ -144,3 +144,17 @@ body { padding-bottom: 130px; }
 
 #music-player button { padding: 2px 4px; vertical-align: middle; }
 #mute-icon { display: inline-block; vertical-align: middle; }
+
+/* Dragging */
+img { -webkit-user-drag: none; user-select: none; }
+#cat-button { position: relative; z-index: 30; touch-action: none; }
+#fed-fish-display { z-index: 31; pointer-events: auto; cursor: grab; touch-action: none; }
+.flower-item { position: fixed; z-index: 29; pointer-events: none; }
+.flower-item.unplaced {
+    z-index: 32;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+    filter: drop-shadow(0 0 6px white);
+}
+#cat-button:active, .unplaced:active { cursor: grabbing; }
