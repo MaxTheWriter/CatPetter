@@ -149,10 +149,15 @@ flowerBtn.addEventListener('click', () => {
     const flower = document.createElement('img');
     flower.src = 'yellow_flower.png';
     flower.alt = '';
-    flower.className = 'flower-item';
+    flower.className = 'flower-item unplaced';
+    flower.title = 'Drag me to where you want me';
     flower.style.left = `${25 + Math.random() * 50}%`;
     flower.style.top = `${75 + Math.random() * 15}%`;
-    $('flower-garden').appendChild(flower);
+    document.body.appendChild(flower);
+    makeDraggable(flower, {
+        once: true,
+        onPlaced: () => { flower.classList.remove('unplaced'); flower.title = ''; }
+    });
     updateUI();
 });
 
@@ -189,3 +194,87 @@ setInterval(() => {
 }, 60000);
 
 updateUI();
+
+// --- Dragging ---
+// Stops the browser dragging a see-through "ghost" copy of any image
+document.addEventListener('dragstart', (event) => event.preventDefault());
+
+// Keeps a position inside the screen
+function moveTo(el, x, y) {
+    const maxX = window.innerWidth - el.offsetWidth;
+    const maxY = window.innerHeight - el.offsetHeight;
+    el.style.left = `${Math.max(0, Math.min(x, maxX))}px`;
+    el.style.top = `${Math.max(0, Math.min(y, maxY))}px`;
+}
+
+function makeDraggable(el, { once = false, onPlaced } = {}) {
+    let start = null;
+    let dragged = false;
+    let locked = false;
+
+    el.addEventListener('pointerdown', (event) => {
+        if (locked || event.button !== 0) return;
+        const box = el.getBoundingClientRect();
+        start = {
+            x: event.clientX,
+            y: event.clientY,
+            dx: event.clientX - box.left,
+            dy: event.clientY - box.top
+        };
+        dragged = false;
+        el.setPointerCapture(event.pointerId);
+    });
+
+    el.addEventListener('pointermove', (event) => {
+        if (!start) return;
+        // Small wobbles still count as a click (so petting works)
+        if (!dragged && Math.hypot(event.clientX - start.x, event.clientY - start.y) < 6) return;
+
+        if (!dragged) {
+            dragged = true;
+            // Hold the cat's space open so the layout doesn't jump
+            if (el === catBtn) {
+                const holder = $('cat-container');
+                holder.style.minWidth = `${holder.offsetWidth}px`;
+                holder.style.minHeight = `${holder.offsetHeight}px`;
+            }
+            Object.assign(el.style, {
+                width: `${el.offsetWidth}px`,
+                position: 'fixed',
+                right: 'auto',
+                bottom: 'auto',
+                margin: '0'
+            });
+        }
+        moveTo(el, event.clientX - start.dx, event.clientY - start.dy);
+    });
+
+    const drop = () => {
+        if (!start) return;
+        start = null;
+        if (dragged && once) {
+            locked = true;
+            el.style.pointerEvents = 'none';
+            if (onPlaced) onPlaced();
+        }
+        // The click event fires right after this, so reset a moment later
+        setTimeout(() => { dragged = false; }, 0);
+    };
+    el.addEventListener('pointerup', drop);
+    el.addEventListener('pointercancel', drop);
+
+    // A drag shouldn't count as a pet
+    el.addEventListener('click', (event) => {
+        if (dragged) event.stopImmediatePropagation();
+    }, true);
+
+    // Keep it on screen if the window shrinks
+    window.addEventListener('resize', () => {
+        if (el.style.position === 'fixed') {
+            moveTo(el, parseFloat(el.style.left), parseFloat(el.style.top));
+        }
+    });
+}
+
+makeDraggable(catBtn);
+makeDraggable($('fed-fish-display'));
