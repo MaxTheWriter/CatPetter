@@ -114,3 +114,30 @@ h1 img { max-width: min(500px, 90%); max-height: 180px; }
     #cat-container { order: -1; }
     #stats-panel, #shop-panel { justify-self: center; }
 }
+
+/* Music player */
+body { padding-bottom: 130px; }
+#music-player {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(340px, calc(100vw - 32px));
+    padding: 10px;
+    background: #f3f7d9;
+    border: 3px solid #4B5320;
+    border-radius: 16px;
+}
+#cover-art { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; }
+#music-player > div { flex: 1; min-width: 0; }
+#track-name {
+    margin: 0 0 6px;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#music-player button { background: none; border: none; font-size: 24px; cursor: pointer; }
