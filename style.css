@@ -85,8 +85,7 @@ h1 img { max-width: min(500px, 90%); max-height: 180px; }
 }
 #cat-button:active #cat-img { transform: scale(0.93); }
 
-#fed-fish-display {
-    display: none;
+.fish {
     position: absolute;
     right: -40px;
     bottom: -20px;
@@ -148,7 +147,7 @@ body { padding-bottom: 130px; }
 /* Dragging */
 img { -webkit-user-drag: none; user-select: none; }
 #cat-button { position: relative; z-index: 30; touch-action: none; }
-#fed-fish-display { z-index: 31; pointer-events: auto; cursor: grab; touch-action: none; }
+.fish { z-index: 31; pointer-events: auto; cursor: grab; touch-action: none; }
 .flower-item { position: fixed; z-index: 29; pointer-events: none; }
 .flower-item.unplaced {
     z-index: 32;
