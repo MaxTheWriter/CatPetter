@@ -75,7 +75,7 @@ catBtn.addEventListener('click', (event) => {
 
 muteBtn.addEventListener('click', () => {
     music.muted = !music.muted;
-    muteBtn.textContent = music.muted ? '🔇' : '🔊';
+    $('mute-icon').src = music.muted ? 'muted.png' : 'unmuted.png';
     const label = music.muted ? 'Unmute music' : 'Mute music';
     muteBtn.setAttribute('aria-label', label);
     muteBtn.title = label;
