@@ -50,8 +50,7 @@ function drawRoom() {
         draw('curtain_r', x + 16, 19);
     });
     const middle = boardGap + 2.5 * slot - T / 2;
-    draw('door_1x2', middle, wallH - 2 * T);
-}
+   draw('door_1x2', middle, wallH - 2 * T);
 
     // Side and bottom edges of the room
     for (let y = 0; y < H - T; y += T) {
