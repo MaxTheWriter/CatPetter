@@ -51,7 +51,6 @@ function drawRoom() {
     });
     const middle = boardGap + 2.5 * slot - T / 2;
     draw('door_1x2', middle, wallH - 2 * T);
-    draw('wall_clock', middle, 26);
 
     // Side and bottom edges of the room
     for (let y = 0; y < H - T; y += T) {
