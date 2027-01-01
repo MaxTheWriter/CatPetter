@@ -26,7 +26,7 @@ const music = $('bg-music');
 music.volume = 0.2;
 
 // --- Preload cat images ---
-const catImages = Array.from({ length: 8 }, (_, i) => `images/${i + 1}.png`);
+const catImages = Array(8).fill(catOpenSprite); // add new stages here later
 const preloaded = catImages.map((src) => {
     const img = new Image();
     img.src = src;
@@ -300,3 +300,15 @@ shopBtn.addEventListener('click', () => {
     shopBtn.setAttribute('aria-expanded', String(!shopPanel.hidden));
     shopBtn.setAttribute('aria-label', shopPanel.hidden ? 'Open shop' : 'Close shop');
 });
+
+// --- Blinking ---
+catImg.src = catOpenSprite;
+
+function blink() {
+    catImg.src = catClosedSprite;
+    setTimeout(() => {
+        catImg.src = catOpenSprite;
+        setTimeout(blink, 2000 + Math.random() * 4000); // wait 2-6 seconds
+    }, 150);
+}
+setTimeout(blink, 2000);
