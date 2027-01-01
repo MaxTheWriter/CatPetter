@@ -1,1 +1,3 @@
-
+- Fix hitboxes
+- Different colour flowers
+- More plants
