@@ -46,8 +46,8 @@ function drawRoom() {
     [0, 1, 3, 4].forEach((place) => {
         const x = boardGap + (place + 0.5) * slot - T;
         draw('window_2x2', x, 19);
-        draw('curtain_r', x - 12, 19, true);
-        draw('curtain_r', x + 28, 19);
+        draw('curtain_r', x, 19, true);
+        draw('curtain_r', x + 16, 19);
     });
     const middle = boardGap + 2.5 * slot - T / 2;
     draw('door_1x2', middle, wallH - 2 * T);
