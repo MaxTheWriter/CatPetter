@@ -1,7 +1,3 @@
-- Fix hitboxes
-- Different colour flowers
-- More plants
-
 - Flowers dont spawn in but instead get saved first and will only get placed if the player presses a button. 
 With that the player can choose if they even want to place buttons and low end devices can limit themselves better.
 - A volume slider 
@@ -14,3 +10,19 @@ With that the player can choose if they even want to place buttons and low end d
 - Add a % chance that you click is worth 2x more than its current value
 - Cat gets angry when you dont click manually for too long
 - If a person clicks more than 10 times per second the cat gets angry and doesn't give you your hearts (prevents autoclickers)
+
++ NEW ADDITIONS [01/01/2027]+
+
+- Fish, String, Catnip, Heart pixel art has been completed.
+- Updated background and cat.
+- Removed excess images to improve loading time slightly.
+- Cat hitbox has been made as small as possible.
+
++ NEXT ADDITIONS [02/01/2027]+
+
+- Replacing flowers with string.
+- Adding moveable furniture.
+- Updating menus to match the other art styles.
+- Catnip will not only last 15 seconds.
+- Fish and string pictures will disappear 10 minutes after buying, effects will remain.
+- Volume slider for music.
