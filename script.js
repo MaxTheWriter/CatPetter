@@ -144,7 +144,7 @@ fishBtn.addEventListener('click', () => {
     // Each new fish sits a bit higher than the last; a new pile starts every 6
     const spot = fishOwned - 1;
     const fish = document.createElement('img');
-    fish.src = 'images/fishyfish.png';
+    fish.src = fishSprite;
     fish.alt = 'A fish for the cat';
     fish.className = 'fish';
     fish.style.right = `${-40 - Math.floor(spot / 6) * 40}px`;
