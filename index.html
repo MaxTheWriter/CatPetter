@@ -10,40 +10,40 @@
 <body>
     <audio id="bg-music" preload="metadata"></audio>
 
-    <h1><img src="logo.png" alt="Kitty Petter"></h1>
+    <h1><img src="images/logo.png" alt="Kitty Petter"></h1>
 
     <main id="game-container">
         <div id="stats-panel">
-            <p>Hearts: <span id="heart-count">0</span> <img src="heart.png" alt="" width="24" height="24"></p>
+            <p>Hearts: <span id="heart-count">0</span> <img src="images/heart.png" alt="" width="24" height="24"></p>
             <p>Hearts per Second: <span id="hps-count">0</span></p>
             <p id="catnip-timer" hidden>Catnip: <span id="timer-seconds">120</span>s</p>
         </div>
 
         <div id="cat-container">
             <button id="cat-button" aria-label="Pet the cat">
-                <img src="position_1.png" id="cat-img" alt="The cat">
+                <img src="images/1.png" id="cat-img" alt="The cat">
             </button>
         </div>
 
 
     <div id="shop-area">
     <button id="shop-btn" aria-label="Open shop" title="Shop" aria-expanded="false">
-        <img src="shop_button.png" alt="">
+        <img src="images/shop_button.png" alt="">
     </button>
     <div id="shop-panel" hidden>
         <h3>Upgrades</h3>
         <div class="shop-item">
-            <img src="heart.png" alt="">
+            <img src="images/heart.png" alt="">
             <p>Auto-Petter<br><small>200 hearts</small></p>
             <button id="buy-auto-petter" aria-label="Buy Auto-Petter">Buy</button>
         </div>
         <div class="shop-item">
-            <img src="yellow_flower.png" alt="">
+            <img src="images/yellow_flower.png" alt="">
             <p>Flower <span id="flower-count">x0</span><br><small>5k hearts</small></p>
             <button id="buy-flower" aria-label="Buy Flower">Buy</button>
         </div>
         <div class="shop-item">
-            <img src="fishyfish.png" alt="">
+            <img src="images/fishyfish.png" alt="">
             <p>Fish <span id="fish-count">x0</span><br><small>10k hearts</small></p>
             <button id="buy-fish" aria-label="Buy Fish">Buy</button>
         </div>
@@ -60,15 +60,15 @@
     <div id="flower-garden"></div>
 
     <div id="music-player">
-        <img id="cover-art" src="heart.png" alt="">
+        <img id="cover-art" src="images/heart.png" alt="">
         <div>
             <p id="track-name"></p>
             <button id="mute-btn" aria-label="Mute music" title="Mute music">
-                <img src="unmuted.png" id="mute-icon" alt="" width="24" height="24">
+                <img src="images/unmuted.png" id="mute-icon" alt="" width="24" height="24">
             </button>
-            <button id="prev-btn" aria-label="Previous track" title="Previous track"><img src="skip%20left.png" class="player-icon" alt="" width="24" height="24"></button>
-            <button id="play-btn" aria-label="Play" title="Play"><img src="play_skip.png" id="play-icon" class="player-icon" alt="" width="24" height="24"></button>
-            <button id="next-btn" aria-label="Next track" title="Next track"><img src="skip%20right.png" class="player-icon" alt="" width="24" height="24"></button>
+            <button id="prev-btn" aria-label="Previous track" title="Previous track"><img src="images/skip%20left.png" class="player-icon" alt="" width="24" height="24"></button>
+            <button id="play-btn" aria-label="Play" title="Play"><img src="images/play_skip.png" id="play-icon" class="player-icon" alt="" width="24" height="24"></button>
+            <button id="next-btn" aria-label="Next track" title="Next track"><img src="images/skip%20right.png" class="player-icon" alt="" width="24" height="24"></button>
         </div>
     </div>
     <script src="script.js"></script>
