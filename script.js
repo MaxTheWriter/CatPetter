@@ -5,7 +5,6 @@ let heartMultiplier = 1;   // raised by flowers
 let catnipBoost = 1;       // 10 while catnip is active
 let flowersOwned = 0;
 let fishOwned = 0;
-let playTimeSeconds = 0;
 
 const COSTS = { petter: 200, flower: 5000, fish: 10000, catnip: 20000 };
 
@@ -25,13 +24,6 @@ const muteBtn = $('mute-btn');
 const music = $('bg-music');
 music.volume = 0.2;
 
-// --- Preload cat images ---
-const catImages = Array(8).fill(catOpenSprite); // add new stages here later
-const preloaded = catImages.map((src) => {
-    const img = new Image();
-    img.src = src;
-    return img;
-});
 
 // --- Music player ---
 // Add songs here. "cover" is an image file in the repo.
@@ -199,12 +191,6 @@ setInterval(() => {
     updateUI();
 }, 1000);
 
-// The cat evolves every 10 minutes
-setInterval(() => {
-    playTimeSeconds += 60;
-    const stage = Math.min(Math.floor(playTimeSeconds / 600), catImages.length - 1);
-    if (catImg.getAttribute('src') !== catImages[stage]) catImg.src = catImages[stage];
-}, 60000);
 
 updateUI();
 
