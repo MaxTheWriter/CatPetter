@@ -1,174 +1,78 @@
-// Café room drawn in code. Each "art pixel" is 3 screen pixels.
+// Café room built from 16x16 tiles. Each art pixel is 3 screen pixels.
 const ROOM_SCALE = 3;
-const WALL_COLOUR = '#4f86c6'; // temporary blue
+const T = 16;
+const TILE_NAMES = ['floor_tile_blue', 'wall_crown', 'wall_plain', 'wall_wainscot_top',
+    'wall_base', 'wall_side_l', 'wall_corner_br', 'window_2x2', 'curtain_r',
+    'door_1x2', 'wall_clock'];
 
-// Your window designs. f = frame, b = sky, c = cloud, . = see-through
-const WINDOW_COLOURS = { f: '#6e3018', b: '#98d9ea', c: '#e3dfe3' };
-const WINDOWS = [
-    [
-        '.....fffff.....',
-        '...ffbbfbbff...',
-        '..fbbbbfbbbbf..',
-        '.fbbbbbfbbbbbf.',
-        '.fbbbbbfbbbbbf.',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fffffffffffffff',
-        'fbbbbbcfccbbbbf',
-        'fbbbbccfcccbbbf',
-        'fbbbcccfccccbbf',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fffffffffffffff',
-        'fbbbbbbfbbbbbbf',
-        'fcbbbbbfbbbbbbf',
-        'fcccbbbfbbbbbbf',
-        'fccccbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fffffffffffffff',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbccf',
-        'fbbbbbbfbbbcccf',
-        'fbbbbbbfbcccccf',
-        'fffffffffffffff',
-    ],
-    [
-        '.....fffff.....',
-        '...ffbbfbbff...',
-        '..fbbbbfbbbbf..',
-        '.fbbbbbfbbbbcf.',
-        '.fbbbbbfbbcccf.',
-        'fbbbbbbfbcccccf',
-        'fbbbbbcfccccccf',
-        'fffffffffffffff',
-        'fbbbbbbfccccccf',
-        'fbbbbbbfbbccccf',
-        'fbbbbbbfbbbbbbf',
-        'fbbbcccfbbbbbbf',
-        'fbbccccfccbbbbf',
-        'fffffffffffffff',
-        'fbbbbccfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fffffffffffffff',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbccbbf',
-        'fbbbbbbfccccccf',
-        'fbbbbccfccccccf',
-        'fbbccccfccccccf',
-        'fffffffffffffff',
-    ],
-    [
-        '.....fffff.....',
-        '...ffbbfbbff...',
-        '..fccbbfbbbbf..',
-        '.fcccccfbbbbbf.',
-        '.fcccccfbbbbbf.',
-        'fccccccfcbbbbbf',
-        'fccccccfccbbbbf',
-        'fffffffffffffff',
-        'fbbbcccfcbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fffffffffffffff',
-        'fbbbbbbfbbbbbcf',
-        'fbbbbbbfbbbbccf',
-        'fbbbbbbfbbccccf',
-        'fbbbbbbfbbbcccf',
-        'fbbbbbbfbbbbbbf',
-        'fffffffffffffff',
-        'fbbbccbfbbbbbbf',
-        'fbcccccfbbbbbbf',
-        'fbbcccbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fffffffffffffff',
-    ],
-    [
-        '.....fffff.....',
-        '...ffbbfbbff...',
-        '..fbbbbfbbbbf..',
-        '.fccbbbfbbbbbf.',
-        '.fccbbbfbbbbbf.',
-        'fcccccbfbbbbbbf',
-        'fccccccfbbbbbbf',
-        'fffffffffffffff',
-        'fccccccfbbbbbbf',
-        'fccccbbfbbbbbbf',
-        'fccbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fffffffffffffff',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbcccf',
-        'fbbbbbbfbcccccf',
-        'fbbbbbbfccccccf',
-        'fbbbbbcfccccccf',
-        'fffffffffffffff',
-        'fbbbbbbfbbccccf',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fbbbbbbfbbbbbbf',
-        'fffffffffffffff',
-    ],
-];
+const tiles = {};
+const room = document.createElement('canvas');
+room.style.cssText = 'position:fixed; left:0; top:0; z-index:-1; image-rendering:pixelated;';
+document.body.prepend(room);
 
 function drawRoom() {
     const W = Math.ceil(window.innerWidth / ROOM_SCALE);
     const H = Math.ceil(window.innerHeight / ROOM_SCALE);
-    const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-    const box = (colour, x, y, w, h) => { ctx.fillStyle = colour; ctx.fillRect(x, y, w, h); };
+    room.width = W;
+    room.height = H;
+    room.style.width = `${W * ROOM_SCALE}px`;
+    room.style.height = `${H * ROOM_SCALE}px`;
+    const ctx = room.getContext('2d');
 
-    // Each window is 15 x 26 squares. "size" keeps those squares even.
-    const boardGap = Math.round(W * 0.18); // empty space for the notice board
-    const slot = (W - boardGap) / 5;
-    const size = Math.max(1, Math.min(Math.round(H * 0.4 / 26), Math.floor((slot - 4) / 15)));
-    const wallH = 26 * size; // windows reach from floor to ceiling
-
-    // --- Floor: red checkerboard ---
-    const TILE = 8;
-    for (let y = wallH, row = 0; y < H; y += TILE, row++) {
-        for (let x = 0, col = 0; x < W; x += TILE, col++) {
-            box((row + col) % 2 ? '#99002f' : '#5e0b25', x, y, TILE, TILE);
+    const draw = (name, x, y, flip = false) => {
+        const img = tiles[name];
+        if (!img.naturalWidth) return; // skip a missing image
+        ctx.save();
+        ctx.translate(Math.round(x) + (flip ? img.width : 0), Math.round(y));
+        if (flip) ctx.scale(-1, 1);
+        ctx.drawImage(img, 0, 0);
+        ctx.restore();
+    };
+    const fill = (name, top, bottom) => {
+        for (let y = top; y < bottom; y += T) {
+            for (let x = 0; x < W; x += T) draw(name, x, y);
         }
+    };
+
+    // Wall, one row of tiles at a time, then the floor
+    const rows = ['wall_crown', 'wall_plain', 'wall_plain', 'wall_wainscot_top', 'wall_base'];
+    const wallH = rows.length * T;
+    fill('floor_tile_blue', wallH, H);
+    rows.forEach((name, i) => fill(name, i * T, (i + 1) * T));
+
+    // Notice board gap, then two windows, the door and two windows
+    const boardGap = Math.round(W * 0.18);
+    const slot = (W - boardGap) / 5;
+    [0, 1, 3, 4].forEach((place) => {
+        const x = boardGap + (place + 0.5) * slot - T;
+        draw('window_2x2', x, 14);
+        draw('curtain_r', x - 12, 14, true);
+        draw('curtain_r', x + 28, 14);
+    });
+    const middle = boardGap + 2.5 * slot - T / 2;
+    draw('door_1x2', middle, wallH - 2 * T);
+    draw('wall_clock', middle, 26);
+
+    // Side and bottom edges of the room
+    for (let y = 0; y < H - T; y += T) {
+        draw('wall_side_l', 0, y);
+        draw('wall_side_l', W - T, y, true);
     }
-
-    // --- Back wall ---
-    box(WALL_COLOUR, 0, 0, W, wallH);
-
-    // --- Four windows with the door in the middle ---
-    [0, 1, 3, 4].forEach((place, n) => {
-        const left = Math.round(boardGap + (place + 0.5) * slot - 7.5 * size);
-        WINDOWS[n].forEach((row, y) => [...row].forEach((key, x) => {
-            if (key !== '.') box(WINDOW_COLOURS[key], left + x * size, y * size, size, size);
-        }));
-    });
-
-    const doorW = Math.floor(Math.min(slot - 10, wallH * 0.5));
-    const doorH = Math.round(wallH * 0.75);
-    const dx = Math.round(boardGap + 2.5 * slot - doorW / 2);
-    const dy = wallH - doorH;
-    box('#3a2218', dx, dy, doorW, doorH);
-    box('#a86f47', dx + 3, dy + 3, doorW - 6, doorH - 3);
-    box('#bfe6f2', dx + 7, dy + 8, doorW - 14, Math.round(doorH * 0.25));
-    box('#ffd25a', dx + doorW - 9, dy + Math.round(doorH * 0.6), 3, 3);
-
-    Object.assign(document.body.style, {
-        backgroundImage: `url(${canvas.toDataURL()})`,
-        backgroundSize: '100% 100%',
-        backgroundAttachment: 'fixed',
-        imageRendering: 'pixelated'
-    });
+    const edge = tiles.wall_corner_br;
+    if (edge.naturalWidth) {
+        for (let x = T; x < W - T; x++) ctx.drawImage(edge, 0, 0, 1, T, x, H - T, 1, T);
+    }
+    draw('wall_corner_br', W - T, H - T);
+    draw('wall_corner_br', 0, H - T, true);
 }
 
-drawRoom();
-window.addEventListener('resize', drawRoom);
+// Wait for every tile to load before drawing
+Promise.all(TILE_NAMES.map((name) => new Promise((done) => {
+    const img = new Image();
+    img.onload = img.onerror = done;
+    img.src = `images/tiles/${name}.png`;
+    tiles[name] = img;
+}))).then(() => {
+    drawRoom();
+    window.addEventListener('resize', drawRoom);
+});
