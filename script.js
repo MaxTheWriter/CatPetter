@@ -26,7 +26,7 @@ const music = $('bg-music');
 music.volume = 0.2;
 
 // --- Preload cat images ---
-const catImages = Array.from({ length: 8 }, (_, i) => `position_${i + 1}.png`);
+const catImages = Array.from({ length: 8 }, (_, i) => `images/${i + 1}.png`);
 const preloaded = catImages.map((src) => {
     const img = new Image();
     img.src = src;
@@ -36,8 +36,8 @@ const preloaded = catImages.map((src) => {
 // --- Music player ---
 // Add songs here. "cover" is an image file in the repo.
 const tracks = [
-    { file: 'Afloat Again (w Ambulo).mp3', cover: 'cover1.png' },
-    { file: 'Purrple Cat - Far From Home.mp3', cover: 'cover2.png' }
+    { file: 'Afloat Again (w Ambulo).mp3', cover: 'images/cover1.png' },
+    { file: 'Purrple Cat - Far From Home.mp3', cover: 'images/cover2.png' }
 ];
 let trackIndex = 0;
 let musicStarted = false;
@@ -45,7 +45,7 @@ const playBtn = $('play-btn');
 const coverArt = $('cover-art');
 
 // Show the heart if a cover image is missing
-coverArt.addEventListener('error', () => { coverArt.src = 'heart.png'; });
+coverArt.addEventListener('error', () => { coverArt.src = 'images/heart.png'; });
 
 function loadTrack(index) {
     // Wraps around at both ends of the list
@@ -60,7 +60,7 @@ function playMusic() {
     music.play().catch(console.error);
 }
 
-// Built-in pause icon (swap for 'pause.png' if you upload your own)
+// Built-in pause icon (swap for 'images/pause.png' if you upload your own)
 const PAUSE_ICON = 'data:image/svg+xml,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="4" y="2" width="6" height="20" rx="2"/><rect x="14" y="2" width="6" height="20" rx="2"/></svg>');
 
@@ -76,7 +76,7 @@ function changeTrack(step) {
 }
 
 music.addEventListener('play', () => { musicStarted = true; setPlayButton(PAUSE_ICON, 'Pause'); });
-music.addEventListener('pause', () => setPlayButton('play_skip.png', 'Play'));
+music.addEventListener('pause', () => setPlayButton('images/play_skip.png', 'Play'));
 music.addEventListener('ended', () => changeTrack(1));
 playBtn.addEventListener('click', () => (music.paused ? playMusic() : music.pause()));
 $('prev-btn').addEventListener('click', () => changeTrack(-1));
@@ -108,7 +108,7 @@ catBtn.addEventListener('click', (event) => {
     if (!musicStarted) playMusic(); // only auto-starts once, so pause stays paused
 
     const heart = document.createElement('img');
-    heart.src = 'heart.png';
+    heart.src = 'images/heart.png';
     heart.alt = '';
     heart.className = 'floating-heart';
     // Keyboard presses have no mouse position, so use the cat's centre
@@ -123,7 +123,7 @@ catBtn.addEventListener('click', (event) => {
 
 muteBtn.addEventListener('click', () => {
     music.muted = !music.muted;
-    $('mute-icon').src = music.muted ? 'muted.png' : 'unmuted.png';
+    $('mute-icon').src = music.muted ? 'images/muted.png' : 'images/unmuted.png';
     const label = music.muted ? 'Unmute music' : 'Mute music';
     muteBtn.setAttribute('aria-label', label);
     muteBtn.title = label;
@@ -144,7 +144,7 @@ fishBtn.addEventListener('click', () => {
     // Each new fish sits a bit higher than the last; a new pile starts every 6
     const spot = fishOwned - 1;
     const fish = document.createElement('img');
-    fish.src = 'fishyfish.png';
+    fish.src = 'images/fishyfish.png';
     fish.alt = 'A fish for the cat';
     fish.className = 'fish';
     fish.style.right = `${-40 - Math.floor(spot / 6) * 40}px`;
@@ -160,7 +160,7 @@ flowerBtn.addEventListener('click', () => {
     heartMultiplier++;
 
     const flower = document.createElement('img');
-    flower.src = 'yellow_flower.png';
+    flower.src = 'images/yellow_flower.png';
     flower.alt = '';
     flower.className = 'flower-item unplaced';
     flower.title = 'Drag me to where you want me';
