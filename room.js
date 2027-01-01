@@ -50,7 +50,10 @@ function drawRoom() {
         draw('curtain_r', x + 16, 19);
     });
     const middle = boardGap + 2.5 * slot - T / 2;
-    draw('door_1x2', middle, wallH - 2 * T);
+   const door = tiles.door_1x2;
+if (door.naturalWidth) {
+    ctx.drawImage(door, middle - T / 2, wallH - 4 * T, 2 * T, 4 * T);
+}
 
     // Side and bottom edges of the room
     for (let y = 0; y < H - T; y += T) {
