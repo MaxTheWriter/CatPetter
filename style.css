@@ -188,3 +188,12 @@ img { -webkit-user-drag: none; user-select: none; }
     #shop-btn { margin: 0 auto; }
     #shop-panel { right: auto; left: 50%; transform: translateX(-50%); }
 }
+
+/* Pixel style: smaller assets, crisp edges (music player unchanged) */
+body { background-size: 256px; background-attachment: scroll; image-rendering: pixelated; }
+#cat-img { width: 204px; aspect-ratio: 17 / 16; }
+.fish { width: 80px; }
+.flower-item { width: 30px; }
+.floating-heart { width: 20px; }
+#shop-btn img { width: 56px; height: 56px; }
+#stats-panel { font-size: 18px; }
