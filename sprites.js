@@ -82,3 +82,15 @@ function makeFloor() {
 }
 
 document.body.style.backgroundImage = `url(${makeFloor()})`;
+
+const fishSprite = makeSprite([
+    '.kkkkk.k.',
+    'kbbbbbkbk',
+    'kbkbbbbbk',
+    'kbbbbbkbk',
+    '.kkkkk.k.'
+]);
+
+// Use the new fish in the shop too
+const shopFish = document.querySelector('img[src$="fishyfish.png"]');
+if (shopFish) shopFish.src = fishSprite;
