@@ -63,25 +63,7 @@ function makeSprite(rows, scale = 12) {
 const catOpenSprite = makeSprite(catOpen);
 const catClosedSprite = makeSprite(catClosed);
 
-// Wooden floor: a 64x64 tile with four planks
-function makeFloor() {
-    const c = document.createElement('canvas');
-    c.width = c.height = 64;
-    const ctx = c.getContext('2d');
-    const box = (colour, x, y, w, h) => { ctx.fillStyle = colour; ctx.fillRect(x, y, w, h); };
 
-    ['#b9804a', '#ad7440', '#c08a52', '#a96f3d'].forEach((wood, i) => {
-        const y = i * 16;
-        box(wood, 0, y, 64, 16);
-        box('#6e4526', 0, y + 15, 64, 1);
-        box('#6e4526', (i * 23 + 10) % 64, y, 1, 15);
-        box('#96602f', (i * 17 + 20) % 48, y + 5, 12, 1);
-        box('#96602f', (i * 29 + 4) % 48, y + 10, 8, 1);
-    });
-    return c.toDataURL();
-}
-
-document.body.style.backgroundImage = `url(${makeFloor()})`;
 
 const fishSprite = makeSprite([
     '.kkkkk.k.',
