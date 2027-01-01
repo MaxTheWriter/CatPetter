@@ -197,3 +197,10 @@ body { background-size: 256px; background-attachment: scroll; image-rendering: p
 .floating-heart { width: 20px; }
 #shop-btn img { width: 56px; height: 56px; }
 #stats-panel { font-size: 18px; }
+
+/* Café view: everything at 3x pixel scale */
+body { background-size: 192px; }
+#cat-img { width: 51px; }
+.fish { width: 36px; }
+.flower-item { width: 24px; }
+.floating-heart { width: 15px; }
