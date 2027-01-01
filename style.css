@@ -6,7 +6,7 @@ body {
     font-family: 'Luckiest Guy', cursive;
     text-align: center;
     color: #3f4a2a;
-    background: #93C572 url('grass.png') center / cover fixed;
+    background: #93C572 url('images/grass.png') center / cover fixed;
 }
 
 h1 { margin: 0; padding-top: 10px; font-size: 48px; }
