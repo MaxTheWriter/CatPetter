@@ -12,11 +12,12 @@ function drawRoom() {
 
     const wallH = Math.round(H * 0.3); // height of the back wall
 
-    // --- Floor: staggered planks ---
-    for (let y = wallH, row = 0; y < H; y += 10, row++) {
-        box(['#8a5a3c', '#835437', '#905f40'][row % 3], 0, y, W, 10);
-        box('#65402b', 0, y + 9, W, 1);
-        for (let x = (row * 29) % 64; x < W; x += 64) box('#65402b', x, y, 1, 9);
+       // --- Floor: red checkerboard ---
+    const TILE = 8; // 8 art pixels = 24px on screen, about half the cat
+    for (let y = wallH, row = 0; y < H; y += TILE, row++) {
+        for (let x = 0, col = 0; x < W; x += TILE, col++) {
+            box((row + col) % 2 ? '#99002f' : '#5e0b25', x, y, TILE, TILE);
+        }
     }
 
     // --- Back wall ---
