@@ -292,3 +292,10 @@ body:not(.editing) .fish, body:not(.editing) .flower-item.unplaced { cursor: def
 
 /* Move the shop button below the player so it isn't covered */
 #shop-area { position: fixed; top: 156px; right: 24px; }
+
+/* Fit the volume slider inside the music player */
+#track-name { margin: 0; font-size: 13px; }
+#music-player button { padding: 0 3px; }
+#music-player button img { width: 20px; height: 20px; }
+#volume { display: block; width: 100%; height: 12px; margin: 4px 0 0; accent-color: #f3f7d9; cursor: pointer; 
+}
