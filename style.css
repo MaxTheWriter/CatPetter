@@ -258,3 +258,26 @@ body:not(.editing) .fish, body:not(.editing) .flower-item.unplaced { cursor: def
 
 /* Turn the black button icons light so they show on the board */
 #music-player button img { filter: invert(1); }
+
+/* Same size for both panels, level with the windows */
+#stats-panel, #music-player {
+    box-sizing: border-box;
+    width: 280px;
+    height: 96px;
+}
+
+#music-player { padding: 4px 8px; }
+
+#stats-panel {
+    position: fixed;
+    top: 48px;          /* top of the curtain rods */
+    left: 24px;
+    padding: 4px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+#stats-panel p { margin: 2px 0; }
