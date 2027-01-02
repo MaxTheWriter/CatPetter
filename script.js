@@ -306,3 +306,8 @@ window.addEventListener('resize', () => {
         }
     });
 });
+
+// --- Volume slider ---
+$('volume').addEventListener('input', (event) => {
+    music.volume = Number(event.target.value);
+});
