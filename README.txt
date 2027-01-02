@@ -33,3 +33,4 @@
 - Design and add a new upgrade menu and icon
 - Remove unecessary furniture items (items that would normally be outside a shop)
 - Design volume slider
+- Make the cat spawn near the front door
