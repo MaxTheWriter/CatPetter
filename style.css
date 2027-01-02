@@ -281,3 +281,14 @@ body:not(.editing) .fish, body:not(.editing) .flower-item.unplaced { cursor: def
 }
 
 #stats-panel p { margin: 2px 0; }
+
+/* Music player mirrors the stats panel */
+#music-player {
+    left: auto;
+    bottom: auto;
+    right: 24px;
+    top: 48px;
+}
+
+/* Move the shop button below the player so it isn't covered */
+#shop-area { position: fixed; top: 156px; right: 24px; }
