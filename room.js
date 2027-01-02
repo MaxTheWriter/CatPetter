@@ -35,7 +35,7 @@ function drawRoom() {
     };
 
     // Wall, one row of tiles at a time, then the floor
-    const rows = ['wall_crown', 'wall_plain', 'wall_plain', 'wall_wainscot_top', 'wall_base'];
+    const rows = ['wall_crown', 'wall_plain', 'wall_plain', 'wall_base'];
     const wallH = rows.length * T;
     fill('floor_tile_blue', wallH, H);
     rows.forEach((name, i) => fill(name, i * T, (i + 1) * T));
@@ -45,9 +45,9 @@ function drawRoom() {
     const slot = (W - boardGap) / 5;
     [0, 1, 3, 4].forEach((place) => {
         const x = boardGap + (place + 0.5) * slot - T;
-        draw('window_2x2', x, 19);
-        draw('curtain_r', x, 19, true);
-        draw('curtain_r', x + 16, 19);
+        draw('window_2x2', x, 16);
+        draw('curtain_r', x, 16, true);
+        draw('curtain_r', x + 16, 16);
     });
     const middle = boardGap + 2.5 * slot - T / 2;
    draw('door_1x2', middle, wallH - 2 * T);
