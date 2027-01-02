@@ -6,6 +6,7 @@ let catnipBoost = 1;       // 10 while catnip is active
 let flowersOwned = 0;
 let fishOwned = 0;
 
+const ITEM_LIFETIME = 8 * 60 * 1000; // fish and string vanish after 8 minutes
 const COSTS = { petter: 200, flower: 5000, fish: 10000, catnip: 20000 };
 
 // --- Elements ---
@@ -37,7 +38,7 @@ const playBtn = $('play-btn');
 const coverArt = $('cover-art');
 
 // Show the heart if a cover image is missing
-coverArt.addEventListener('error', () => { coverArt.src = 'images/heart.png'; });
+coverArt.addEventListener('error', () => { coverArt.src = heartSprite; });
 
 function loadTrack(index) {
     // Wraps around at both ends of the list
@@ -100,7 +101,7 @@ catBtn.addEventListener('click', (event) => {
     if (!musicStarted) playMusic(); // only auto-starts once, so pause stays paused
 
     const heart = document.createElement('img');
-    heart.src = 'images/heart.png';
+    heart.src = heartSprite;
     heart.alt = '';
     heart.className = 'floating-heart';
     // Keyboard presses have no mouse position, so use the cat's centre
@@ -143,6 +144,7 @@ fishBtn.addEventListener('click', () => {
     fish.style.bottom = `${-20 + (spot % 6) * 18}px`;
     $('cat-container').appendChild(fish);
     makeDraggable(fish);
+    setTimeout(() => fish.remove(), ITEM_LIFETIME);
     updateUI();
 });
 
@@ -152,13 +154,14 @@ flowerBtn.addEventListener('click', () => {
     heartMultiplier++;
 
     const flower = document.createElement('img');
-    flower.src = 'images/yellow_flower.png';
+    flower.src = stringSprite;
     flower.alt = '';
     flower.className = 'flower-item unplaced';
     flower.title = 'Drag me to where you want me';
     flower.style.left = `${25 + Math.random() * 50}%`;
     flower.style.top = `${75 + Math.random() * 15}%`;
     document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), ITEM_LIFETIME);
     makeDraggable(flower, {
         once: true,
         onPlaced: () => { flower.classList.remove('unplaced'); flower.title = ''; }
@@ -266,13 +269,6 @@ function makeDraggable(el, { once = false, onPlaced } = {}) {
     el.addEventListener('click', (event) => {
         if (dragged) event.stopImmediatePropagation();
     }, true);
-
-    // Keep it on screen if the window shrinks
-    window.addEventListener('resize', () => {
-        if (el.style.position === 'fixed') {
-            moveTo(el, parseFloat(el.style.left), parseFloat(el.style.top));
-        }
-    });
 }
 
 makeDraggable(catBtn);
@@ -298,3 +294,12 @@ function blink() {
     }, 150);
 }
 setTimeout(blink, 2000);
+
+// Keep dragged things on screen if the window shrinks
+window.addEventListener('resize', () => {
+    document.querySelectorAll('#cat-button, .fish, .flower-item').forEach((el) => {
+        if (el.style.position === 'fixed') {
+            moveTo(el, parseFloat(el.style.left), parseFloat(el.style.top));
+        }
+    });
+});
