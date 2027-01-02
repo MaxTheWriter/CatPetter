@@ -1,6 +1,7 @@
 // --- Game state ---
 let hearts = 50000;
 let hps = 0;
+let editMode = false;      // things can only be moved while this is true
 let heartMultiplier = 1;   // raised by flowers
 let catnipBoost = 1;       // 10 while catnip is active
 let flowersOwned = 0;
@@ -80,6 +81,8 @@ loadTrack(0);
 const format = (n) => (n >= 1000 ? (n / 1000).toFixed(1) + 'k' : Math.floor(n));
 
 function updateUI() {
+    if (typeof refreshDecor === 'function') refreshDecor();
+
     heartDisplay.textContent = format(hearts);
     hpsDisplay.textContent = format(hps);
 
@@ -215,7 +218,7 @@ function makeDraggable(el, { once = false, onPlaced } = {}) {
     let locked = false;
 
     el.addEventListener('pointerdown', (event) => {
-        if (locked || event.button !== 0) return;
+        if (!editMode || locked || event.button !== 0) return;
         const box = el.getBoundingClientRect();
         start = {
             x: event.clientX,
@@ -297,7 +300,7 @@ setTimeout(blink, 2000);
 
 // Keep dragged things on screen if the window shrinks
 window.addEventListener('resize', () => {
-    document.querySelectorAll('#cat-button, .fish, .flower-item').forEach((el) => {
+    document.querySelectorAll('#cat-button, .fish, .flower-item, .furniture').forEach((el) => {
         if (el.style.position === 'fixed') {
             moveTo(el, parseFloat(el.style.left), parseFloat(el.style.top));
         }
