@@ -246,3 +246,15 @@ h1 img { max-height: 60px; }
 .furniture.rug { z-index: 5; }
 .editing .furniture { pointer-events: auto; cursor: grab; touch-action: none; outline: 1px dashed white; }
 body:not(.editing) .fish, body:not(.editing) .flower-item.unplaced { cursor: default; }
+
+/* Chalkboard panels */
+#stats-panel, #music-player {
+    border: 9px solid transparent;
+    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v7H0z'/%3E%3Cpath fill='%2333240f' d='M1 1h5v1H2v3H1z'/%3E%3Cpath fill='%23241a0b' d='M5 1h1v5H1V5h4z'/%3E%3Cpath fill='%232d2d2d' d='M3 3h1v1H3z'/%3E%3C/svg%3E") 3 fill / 9px stretch;
+    border-radius: 0;
+    background: none;
+    color: #f3f7d9;
+}
+
+/* Turn the black button icons light so they show on the board */
+#music-player button img { filter: invert(1); }
