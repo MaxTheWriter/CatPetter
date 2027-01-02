@@ -6,6 +6,7 @@ With that the player can choose if they even want to place buttons and low end d
 - Make the glowing effect on Flowers disappear after a few seconds
 - Will the cat get sound effects? (Yeah, eventually)
 - If you hover over the Hearts per Second number that you get the exact value and not the compressed number (e.g instead of saying 1.4k it would give the exact 1.356, when hovering over it yk?)
+- Make the Hearts spread when flying up and not move in a straight line 
 
 - Upgrade where you can pet the cat by click + hold instead of rapidly clicking
 - Add a % chance that you click is worth 2x more than its current value
