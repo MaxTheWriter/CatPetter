@@ -10,7 +10,7 @@ With that the player can choose if they even want to place buttons and low end d
 - Upgrade where you can pet the cat by click + hold instead of rapidly clicking
 - Add a % chance that you click is worth 2x more than its current value
 - Cat gets angry when you dont click manually for too long
-- If a person clicks more than 10 times per second the cat gets angry and doesn't give you your hearts (prevents autoclickers) [A CPS of 10 is achievable i would turn it to 15 or 20]
+- If a person clicks more than 10 times per second the cat gets angry and doesn't give you your hearts (prevents autoclickers) [A CPS of over 10 is achievable i would turn it to 15 or 20]
 
 + NEW ADDITIONS [01/01/2027]+
 
