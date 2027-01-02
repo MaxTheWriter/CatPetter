@@ -1,7 +1,4 @@
-
-- A volume slider 
 - Maybe limit fish spawning and just make it so you can upgrade your fish 
-- Catnip is too Op gotta be nerfed
 - Make the glowing effect on Flowers disappear after a few seconds
 - Will the cat get sound effects? (Yeah, eventually)
 - If you hover over the Hearts per Second number that you get the exact value and not the compressed number (e.g instead of saying 1.4k it would give the exact 1.356, when hovering over it yk?)
@@ -24,9 +21,9 @@
 - Replacing flowers with string. o
 - Adding moveable furniture. o
 - Updating menus to match the other art styles. o
-- Catnip will not only last 15 seconds.
+- Catnip will not only last 15 seconds. o
 - Fish and string pictures will disappear 8 minutes after buying, effects will remain. o
-- Volume slider for music. 
+- Volume slider for music. o
 
 + PROBLEMS FOR ANOTHER DAY [03/01/2027]+
 
