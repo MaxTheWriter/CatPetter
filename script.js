@@ -175,7 +175,7 @@ flowerBtn.addEventListener('click', () => {
 catnipBtn.addEventListener('click', () => {
     hearts -= COSTS.catnip;
     catnipBoost = 10;
-    let timeLeft = 120;
+    let timeLeft = 15;
     secondsSpan.textContent = timeLeft;
     timerDisplay.hidden = false;
     updateUI();
