@@ -42,7 +42,7 @@ function drawRoom() {
 
     // Notice board gap, then two windows, the door and two windows
     const boardGap = Math.round(W * 0.18);
-    const slot = (W - boardGap) / 5;
+    const slot = (W - 2 * boardGap) / 5;
     [0, 1, 3, 4].forEach((place) => {
         const x = boardGap + (place + 0.5) * slot - T;
         draw('window_2x2', x, 16);
