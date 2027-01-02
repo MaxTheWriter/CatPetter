@@ -32,3 +32,4 @@
 - ^^ same for furniture shop except use furniture logo
 - Design and add a new upgrade menu and icon
 - Remove unecessary furniture items (items that would normally be outside a shop)
+- Design volume slider
