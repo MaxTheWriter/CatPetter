@@ -65,14 +65,60 @@ const catClosedSprite = makeSprite(catClosed);
 
 
 
+// --- Items ---
+Object.assign(palette, {
+    A: '#709ad1',
+    C: '#a8e71d',
+    D: '#9d5a3c',
+    E: '#f5e49c',
+    F: '#fff9bd',
+    G: '#ed1c24',
+});
+
 const fishSprite = makeSprite([
     '.kkkkk.k.',
-    'kbbbbbkbk',
-    'kbkbbbbbk',
-    'kbbbbbkbk',
-    '.kkkkk.k.'
+    'kAAAAAkAk',
+    'kAkAAAAAk',
+    'kAAAAAkAk',
+    '.kkkkk.k.',
 ]);
 
-// Use the new fish in the shop too
-const shopFish = document.querySelector('img[src$="fishyfish.png"]');
-if (shopFish) shopFish.src = fishSprite;
+const catnipSprite = makeSprite([
+    '.......kk.',
+    '.kk...kCCk',
+    'kCCk.kCCCk',
+    'kCCCkkCCk.',
+    '.kCCkDkk..',
+    '..kkDk....',
+    '..kDk.....',
+    '...k......',
+]);
+
+const stringSprite = makeSprite([
+    '.kkkkk.....',
+    'kEFEFEk....',
+    'kEFEFEk....',
+    'kEFEFEk....',
+    'kEFEFEkk...',
+    'kEFEFEkEk..',
+    '.kkkkk.kEk.',
+    '.......kEk.',
+    '........kEk',
+    '.........k.',
+]);
+
+const heartSprite = makeSprite([
+    '.kk.kk.',
+    'kGGkGGk',
+    'kGGGGGk',
+    '.kGGGk.',
+    '..kGk..',
+    '...k...',
+]);
+
+// Swap the pictures already on the page
+const swap = (selector, src) => document.querySelectorAll(selector).forEach((img) => { img.src = src; });
+swap('img[src$="heart.png"]', heartSprite);
+swap('img[src$="fishyfish.png"]', fishSprite);
+swap('img[src$="yellow_flower.png"]', stringSprite);
+swap('#catnip-icon', catnipSprite);
