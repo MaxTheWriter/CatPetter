@@ -1,5 +1,4 @@
-- Flowers dont spawn in but instead get saved first and will only get placed if the player presses a button. 
-With that the player can choose if they even want to place buttons and low end devices can limit themselves better.
+
 - A volume slider 
 - Maybe limit fish spawning and just make it so you can upgrade your fish 
 - Catnip is too Op gotta be nerfed
@@ -15,16 +14,24 @@ With that the player can choose if they even want to place buttons and low end d
 
 + NEW ADDITIONS [01/01/2027]+
 
-- Fish, String, Catnip, Heart pixel art has been completed.
-- Updated background and cat.
-- Removed excess images to improve loading time slightly.
-- Cat hitbox has been made as small as possible.
+- Fish, String, Catnip, Heart pixel art has been completed. o
+- Updated background and cat. o
+- Removed excess images to improve loading time slightly. o
+- Cat hitbox has been made as small as possible. o
 
 + NEXT ADDITIONS [02/01/2027]+
 
-- Replacing flowers with string.
-- Adding moveable furniture.
-- Updating menus to match the other art styles.
+- Replacing flowers with string. o
+- Adding moveable furniture. o
+- Updating menus to match the other art styles. o
 - Catnip will not only last 15 seconds.
-- Fish and string pictures will disappear 10 minutes after buying, effects will remain.
-- Volume slider for music.
+- Fish and string pictures will disappear 8 minutes after buying, effects will remain. o
+- Volume slider for music. 
+
++ PROBLEMS FOR ANOTHER DAY [03/01/2027]+
+
+- Redesign shop menu
+- Change "move furniture" mode into a simple move icon
+- ^^ same for furniture shop except use furniture logo
+- Design and add a new upgrade menu and icon
+- Remove unecessary furniture items (items that would normally be outside a shop)
